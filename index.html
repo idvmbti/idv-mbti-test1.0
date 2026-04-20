@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第五人格 MBTI 测试</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <section id="startScreen" class="screen active">
+        <div class="hero">
+          <div class="eyebrow">🐱IDVTI 角色测试</div>
+          <h1>测测你在庄园里最像谁</h1>
+          <p class="subtitle">
+            完成 16 道题，系统会根据你的四个维度组合，生成专属 IDVTI
+            类型，并匹配到你设定的《第五人格》角色结果。
+          </p>
+
+          <div class="hero-grid">
+            <div class="chip">16 道题 · 约 2 分钟</div>
+            <div class="chip">作者：歪歪</div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" id="startBtn">开始测试</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quizScreen" class="screen">
+        <div class="quiz-card">
+          <div class="quiz-header">
+            <div>
+              <span class="tag" id="dimensionTag">维度</span>
+            </div>
+            <div id="counterText">第 1 / 16 题</div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+
+          <h2 class="question-title" id="questionTitle"></h2>
+
+          <div class="options" id="optionsWrap"></div>
+
+          <div id="easterEggBox" class="easter-egg-box hidden">
+            <label for="memberAnswer" class="easter-label">
+              你是喵喵喵中的（非喵喵喵成员可忽略）？
+            </label>
+            <div class="easter-input-row">
+              <input
+                type="text"
+                id="memberAnswer"
+                class="easter-input"
+                placeholder="请输入答案"
+              />
+              <button id="memberSubmitBtn" class="easter-btn" type="button">
+                确认
+              </button>
+            </div>
+            <div id="memberMessage" class="easter-message"></div>
+          </div>
+
+          <div class="helper">请选择最符合你的一个选项，没有绝对正确答案。</div>
+        </div>
+      </section>
+
+      <section id="loadingScreen" class="screen">
+        <div class="loading-card">
+          <div class="spinner"></div>
+          <div class="loading-text">正在分析你的庄园人格…</div>
+          <div class="loading-sub">匹配 IDVTI 类型中，请稍等片刻。</div>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen">
+        <div class="result-card">
+          <div class="result-head">
+            <span class="pill" id="resultMbti">INTJ</span>
+            <span class="pill">主结果角色</span>
+          </div>
+
+          <h2 class="result-name" id="resultCharacter">昆虫学者</h2>
+
+          <div class="result-image-wrap">
+            <img
+              id="resultImage"
+              class="result-image"
+              src=""
+              alt="角色结果图"
+            />
+          </div>
+
+          <p class="result-sub" id="resultDescription"></p>
+
+          <div class="result-grid">
+            <div class="panel">
+              <h3>你的角色</h3>
+              <div class="keywords" id="keywordsWrap"></div>
+              <div class="panel inner-panel">
+                <h3 class="inner-title">🩷❤️🧡💛💚🩵💙💜</h3>
+                <div id="resultQuote" class="quote-text"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>你的维度倾向</h3>
+              <div class="score-list" id="scoreList"></div>
+            </div>
+          </div>
+
+          <div class="actions result-actions">
+            <button class="btn-primary backHomeBtn">返回首页</button>
+          </div>
+
+          <p class="disclaimer">
+            说明：本测试为娱乐向内容，角色对应关系基于你的自定义映射整理，不代表官方设定。
+            mbti人格参考网站pdb投票数据，相关角色信息整理鸣谢：id爱落犹怜/id爱神真临
+            不要问为什么没有哪个角色哪个角色，因为老子才是老大！（其实太多了，而且有的角色有多个版本，就先放这些啦）
+          </p>
+        </div>
+      </section>
+
+      <section id="specialScreen-shenguang" class="screen">
+        <div class="result-card">
+          <div class="result-head">
+            <span class="pill">喵喵喵彩蛋</span>
+            <span class="pill">神光专属</span>
+          </div>
+          <h2 class="result-name">S1 勘探</h2>
+          <p class="result-sub">
+            谢谢你从认识以来不管我游戏打得好坏都陪着我呀！谢谢你帮我打号，还打的那么好。你的脾气永远那么好，永远这么搞笑。歪歪封你为S1勘探！
+          </p>
+          <div class="actions result-actions">
+            <button class="btn-primary backHomeBtn">返回首页</button>
+            <button class="btn-secondary backQuestionBtn">返回第16题</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="specialScreen-kebi" class="screen">
+        <div class="result-card">
+          <div class="result-head">
+            <span class="pill">喵喵喵彩蛋</span>
+            <span class="pill">科比专属</span>
+          </div>
+          <h2 class="result-name">S1 祭司</h2>
+          <p class="result-sub">
+            小姐姐，认识这么久，一直都觉得我们相见恨晚，女性之间的情谊是伟大的，今后的日子里也相互扶持包容下去吧！
+          </p>
+          <div class="actions result-actions">
+            <button class="btn-primary backHomeBtn">返回首页</button>
+            <button class="btn-secondary backQuestionBtn">返回第16题</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="specialScreen-xiaoqi" class="screen">
+        <div class="result-card">
+          <div class="result-head">
+            <span class="pill">喵喵喵彩蛋</span>
+            <span class="pill">小七专属</span>
+          </div>
+          <h2 class="result-name">S1 前锋</h2>
+          <p class="result-sub">
+            认识最久的你这个小弟弟！其实很多话不用说你也知道的，但还是要亲口告诉你，认识你很幸运，也很开心。
+          </p>
+          <div class="actions result-actions">
+            <button class="btn-primary backHomeBtn">返回首页</button>
+            <button class="btn-secondary backQuestionBtn">返回第16题</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="specialScreen-zhupo" class="screen">
+        <div class="result-card">
+          <div class="result-head">
+            <span class="pill">喵喵喵彩蛋</span>
+            <span class="pill">猪婆专属</span>
+          </div>
+          <h2 class="result-name">S1 愚人金</h2>
+          <p class="result-sub">
+            大便猪婆！好了，其实很爱你。虽然我们吵架拌嘴但是也光速和好，你其实是一个很好的人！
+          </p>
+          <div class="actions result-actions">
+            <button class="btn-primary backHomeBtn">返回首页</button>
+            <button class="btn-secondary backQuestionBtn">返回第16题</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="specialScreen-waiwai" class="screen">
+        <div class="result-card">
+          <div class="result-head">
+            <span class="pill">喵喵喵彩蛋</span>
+            <span class="pill">歪歪专属</span>
+          </div>
+          <h2 class="result-name">S1 古董商</h2>
+          <p class="result-sub">
+            大美女歪歪无需多言我知道你们肯定会测试所有喵喵喵成员所以到了这一页全部给我跪下！
+          </p>
+          <div class="actions result-actions">
+            <button class="btn-primary backHomeBtn">返回首页</button>
+            <button class="btn-secondary backQuestionBtn">返回第16题</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="specialScreen-xiaoyang" class="screen">
+        <div class="result-card">
+          <div class="result-head">
+            <span class="pill">喵喵喵彩蛋</span>
+            <span class="pill">小阳专属</span>
+          </div>
+          <h2 class="result-name">S1 先知</h2>
+          <p class="result-sub">
+            可爱小阳么么哒。封你为s1先知！因为你玩先知并且总有超脱这个年纪的成熟！快快等到见面那天！
+          </p>
+          <div class="actions result-actions">
+            <button class="btn-primary backHomeBtn">返回首页</button>
+            <button class="btn-secondary backQuestionBtn">返回第16题</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="specialScreen-xiaojin" class="screen">
+        <div class="result-card">
+          <div class="result-head">
+            <span class="pill">喵喵喵彩蛋</span>
+            <span class="pill">小槿专属</span>
+          </div>
+          <h2 class="result-name">S1 小提琴家</h2>
+          <p class="result-sub">
+            这个标题就是你下赛季的未来！小槿弟弟你肯定回打到心仪的牌子，我也真的很喜欢你！期待八月见面！
+          </p>
+          <div class="actions result-actions">
+            <button class="btn-primary backHomeBtn">返回首页</button>
+            <button class="btn-secondary backQuestionBtn">返回第16题</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
